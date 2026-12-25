@@ -153,6 +153,11 @@ async function start() {
           path: '/api/trees',
           action: 'create_tree',
           slug: doc.slug,
+          ownerName: doc.ownerName,
+          treeTitle: doc.title,
+          theme: doc.theme,
+          topper: doc.topper,
+          welcomeMessage: doc.welcomeMessage,
           userAgent,
           createdAt: nowIso
         });
@@ -224,6 +229,12 @@ async function start() {
           path: `/api/trees/${slug}/gifts`,
           action: 'add_gift',
           slug,
+          treeTitle: tree.title || '',
+          giftId: String(ins.insertedId),
+          senderName: giftDoc.senderName,
+          message: giftDoc.message,
+          color: giftDoc.color,
+          ornament: giftDoc.ornament,
           userAgent,
           createdAt: nowIso
         });
