@@ -27,7 +27,6 @@ COPY CMakeLists.txt ./
 COPY novacpp/ ./novacpp/
 COPY src/ ./src/
 COPY tools/ ./tools/
-COPY third_party/ ./third_party/
 COPY render/ ./render/
 COPY --from=frontend /app/render/dist ./render/dist
 
@@ -47,12 +46,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 COPY --from=builder /app/build/NovaCPP ./NovaCPP
 COPY --from=builder /app/render ./render
-COPY assets/ ./assets/
+COPY src/assets/ ./src/assets/
+COPY src/assets/ ./assets/
 COPY scripts/mongo-bridge.mjs ./scripts/mongo-bridge.mjs
 COPY scripts/start-prod.sh ./scripts/start-prod.sh
 COPY --from=frontend /mongo-runtime/node_modules ./node_modules
 
-RUN chmod +x ./NovaCPP ./scripts/start-prod.sh
+RUN sed -i 's/\r$//' ./scripts/start-prod.sh && chmod +x ./NovaCPP ./scripts/start-prod.sh
 
 ENV PORT=8080
 ENV MONGO_BRIDGE_PORT=27018
