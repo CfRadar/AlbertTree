@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 /* ==========================================================================
-   ALBERO DI NATALE — Bespoke Editorial 3D Christmas Atelier
+   ALBERO DI NATALE — Bespoke Dual-Viewport (Phone + Desktop) Holiday Atelier
    ========================================================================== */
 :root {
     --bg-canvas: #070D0B;
@@ -11,12 +11,11 @@
     --border-hairline: rgba(230, 200, 124, 0.16);
     --border-strong: rgba(230, 200, 124, 0.36);
     --ink-primary: #F4EFE6;
-    --ink-secondary: #98A69E;
-    --ink-muted: #6A7870;
+    --ink-secondary: #A6B4AC;
+    --ink-muted: #7C8B83;
     --gold: #E6C87C;
     --gold-soft: rgba(230, 200, 124, 0.12);
     --crimson: #B43737;
-    --pine-glow: rgba(28, 72, 54, 0.45);
     --font-serif: 'Cormorant Garamond', Georgia, serif;
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -29,13 +28,13 @@
 html, body {
     margin: 0;
     padding: 0;
-    min-height: 100vh;
+    min-height: 100dvh;
     background: var(--bg-atmosphere);
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 a {
@@ -43,19 +42,31 @@ a {
     text-decoration: none;
 }
 
-/* Top Minimal Editorial Bar */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   HEADER — Single-Row Desktop, Clean Adaptive Bar on Phone
+   ========================================================================== */
 .alb-header {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
-    height: 68px;
-    padding: 0 32px;
+    min-height: 68px;
+    padding: max(10px, env(safe-area-inset-top)) 28px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     z-index: 40;
-    background: linear-gradient(180deg, rgba(7, 13, 11, 0.88) 0%, rgba(7, 13, 11, 0) 100%);
+    background: linear-gradient(180deg, rgba(7, 13, 11, 0.92) 0%, rgba(7, 13, 11, 0) 100%);
     pointer-events: none;
 }
 
@@ -66,12 +77,15 @@ a {
 .alb-brand {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    min-width: 0;
+    flex: 0 1 auto;
 }
 
 .alb-brand-mark {
     width: 32px;
     height: 32px;
+    flex-shrink: 0;
     border-radius: 50%;
     border: 1px solid var(--border-strong);
     display: inline-flex;
@@ -83,10 +97,13 @@ a {
 
 .alb-brand-name {
     font-family: var(--font-serif);
-    font-size: 1.45rem;
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
     font-weight: 600;
     letter-spacing: 0.01em;
     color: var(--ink-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .alb-brand-sub {
@@ -94,30 +111,33 @@ a {
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-muted);
-    margin-left: 6px;
+    margin-left: 4px;
     padding-left: 10px;
     border-left: 1px solid var(--border-hairline);
+    flex-shrink: 0;
 }
 
 .alb-nav-group {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    flex-shrink: 0;
 }
 
 .alb-countdown-pill {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
-    letter-spacing: 0.02em;
-    padding: 7px 14px;
+    font-size: 0.75rem;
+    letter-spacing: 0.01em;
+    padding: 7px 13px;
     border-radius: 999px;
     border: 1px solid var(--border-hairline);
-    background: rgba(7, 13, 11, 0.65);
+    background: rgba(7, 13, 11, 0.72);
     backdrop-filter: blur(12px);
     color: var(--gold);
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
+    white-space: nowrap;
 }
 
 .alb-countdown-pill.unlocked {
@@ -125,43 +145,43 @@ a {
     color: #A7F3D0;
 }
 
-.alb-dot-live {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--gold);
-    box-shadow: 0 0 8px var(--gold);
-}
-
-/* Refined Buttons */
+/* ==========================================================================
+   BUTTONS — Crisp Tactile Feedback, Zero Glow Slop
+   ========================================================================== */
 .alb-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 9px 16px;
+    flex-shrink: 0;
+    min-height: 38px;
+    padding: 8px 16px;
     border-radius: 999px;
     border: 1px solid var(--border-hairline);
-    background: rgba(7, 13, 11, 0.55);
-    backdrop-filter: blur(12px);
+    background: rgba(7, 13, 11, 0.65);
+    backdrop-filter: blur(10px);
     color: var(--ink-primary);
     font-family: var(--font-sans);
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     font-weight: 500;
     letter-spacing: 0.01em;
     cursor: pointer;
-    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+    white-space: nowrap;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
 }
 
 .alb-btn:hover {
     border-color: var(--border-strong);
-    background: rgba(230, 200, 124, 0.09);
-    transform: translateY(-1px);
+    background: rgba(230, 200, 124, 0.1);
+}
+
+.alb-btn:active {
+    transform: translateY(1px);
 }
 
 .alb-btn.icon-only {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     padding: 0;
 }
 
@@ -176,7 +196,6 @@ a {
     border-color: var(--gold);
     color: #09120F;
     font-weight: 600;
-    box-shadow: 0 8px 24px rgba(230, 200, 124, 0.18);
 }
 
 .alb-btn.primary:hover {
@@ -186,19 +205,20 @@ a {
 }
 
 /* ==========================================================================
-   LANDING PAGE — Seamless Split 3D Atelier
+   LANDING PAGE — Asymmetric Desktop Split, Clean Vertical Stack on Phone
    ========================================================================== */
 .alb-landing {
-    min-height: 100vh;
+    min-height: 100dvh;
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.8fr);
     align-items: stretch;
     padding-top: 68px;
 }
 
 .alb-landing-stage {
     position: relative;
-    min-height: calc(100vh - 68px);
+    min-width: 0;
+    min-height: calc(100dvh - 68px);
     display: flex;
     flex-direction: column;
 }
@@ -206,113 +226,97 @@ a {
 #albero-3d-stage {
     width: 100%;
     height: 100%;
-    min-height: 580px;
+    min-height: 520px;
     flex: 1;
 }
 
 .alb-stage-caption {
     position: absolute;
-    left: 32px;
-    bottom: 26px;
+    left: 28px;
+    right: 28px;
+    bottom: 22px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 16px;
-    font-size: 0.74rem;
+    gap: 10px 18px;
+    font-size: 0.72rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-muted);
     pointer-events: none;
 }
 
-.alb-stage-caption span::before {
-    content: '';
-    display: inline-block;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--gold);
-    margin-right: 8px;
-    vertical-align: middle;
-    opacity: 0.7;
-}
-
 .alb-atelier-pane {
-    padding: 40px 48px 48px 36px;
+    min-width: 0;
+    padding: 36px 44px 48px 36px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     border-left: 1px solid var(--border-hairline);
-    background: linear-gradient(180deg, rgba(14, 24, 21, 0.42) 0%, rgba(7, 13, 11, 0.75) 100%);
-    backdrop-filter: blur(20px);
-}
-
-.alb-eyebrow {
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 12px;
+    background: linear-gradient(180deg, rgba(14, 24, 21, 0.44) 0%, rgba(7, 13, 11, 0.78) 100%);
+    backdrop-filter: blur(18px);
 }
 
 .alb-display-title {
     font-family: var(--font-serif);
-    font-size: 3.1rem;
+    font-size: clamp(2.15rem, 4vw, 3.15rem);
     font-weight: 500;
-    line-height: 1.04;
+    line-height: 1.06;
     letter-spacing: -0.01em;
     margin: 0 0 14px 0;
     color: var(--ink-primary);
-}
-
-.alb-display-title em {
-    font-style: italic;
-    color: var(--gold);
-    font-weight: 400;
+    text-wrap: balance;
 }
 
 .alb-lead {
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     line-height: 1.65;
     color: var(--ink-secondary);
-    margin: 0 0 28px 0;
-    max-width: 430px;
+    margin: 0 0 26px 0;
+    max-width: 44ch;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
 }
 
 /* Editorial Form Controls */
 .alb-form {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 16px;
+    width: 100%;
     max-width: 440px;
 }
 
 .alb-field {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
+    min-width: 0;
 }
 
 .alb-field label {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--ink-muted);
+    color: var(--ink-secondary);
 }
 
 .alb-input,
 .alb-select,
 .alb-textarea {
     width: 100%;
+    min-width: 0;
     padding: 11px 14px;
     border-radius: 10px;
     border: 1px solid var(--border-hairline);
-    background: rgba(5, 9, 8, 0.65);
+    background: rgba(5, 9, 8, 0.7);
     color: var(--ink-primary);
     font-family: var(--font-sans);
-    font-size: 0.9rem;
+    font-size: 0.92rem;
+    line-height: 1.4;
     outline: none;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .alb-input::placeholder,
@@ -324,20 +328,22 @@ a {
 .alb-select:focus,
 .alb-textarea:focus {
     border-color: var(--gold);
-    background: rgba(10, 18, 15, 0.9);
+    background: rgba(10, 18, 15, 0.95);
 }
 
 .alb-row-2 {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 12px;
 }
 
-/* Recent Trees Gallery */
+/* ==========================================================================
+   PLANTED TREES GALLERY — Overflow-Proof Responsive Grid + Search
+   ========================================================================== */
 .alb-gallery-section {
     border-top: 1px solid var(--border-hairline);
-    padding: 36px 40px 56px;
-    background: rgba(5, 9, 8, 0.7);
+    padding: 36px 32px calc(48px + env(safe-area-inset-bottom));
+    background: rgba(5, 9, 8, 0.72);
 }
 
 .alb-gallery-inner {
@@ -347,89 +353,114 @@ a {
 
 .alb-gallery-head {
     display: flex;
-    align-items: baseline;
+    align-items: flex-end;
     justify-content: space-between;
-    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    margin-bottom: 22px;
 }
 
 .alb-gallery-head h2 {
     font-family: var(--font-serif);
-    font-size: 1.8rem;
+    font-size: clamp(1.5rem, 2.6vw, 1.95rem);
     font-weight: 500;
     margin: 0;
 }
 
+.alb-search-input {
+    width: min(100%, 290px);
+}
+
 .alb-gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 14px;
 }
 
 .alb-tree-card {
-    padding: 20px;
-    border-radius: 14px;
+    min-width: 0;
+    padding: 18px 20px;
+    border-radius: 12px;
     border: 1px solid var(--border-hairline);
     background: var(--surface-glass);
     display: flex;
     flex-direction: column;
     gap: 8px;
-    transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
 .alb-tree-card:hover {
     border-color: var(--border-strong);
-    background: rgba(230, 200, 124, 0.05);
-    transform: translateY(-2px);
+    background: rgba(230, 200, 124, 0.06);
+}
+
+.alb-tree-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
 }
 
 .alb-tree-card-title {
     font-family: var(--font-serif);
-    font-size: 1.35rem;
+    font-size: 1.32rem;
     font-weight: 600;
+    line-height: 1.2;
     color: var(--ink-primary);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+}
+
+.alb-tree-card-meta {
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+    overflow-wrap: anywhere;
 }
 
 /* ==========================================================================
-   TREE DETAIL PAGE — Full-Bleed 100vh 3D Stage + Floating Glass Guestbook
+   TREE DETAIL PAGE — Full-Bleed Desktop Stage + Smooth Mobile Stack
    ========================================================================== */
 .alb-tree-viewport {
     position: relative;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
+    width: 100%;
+    min-height: 100dvh;
 }
 
 .alb-tree-viewport #albero-3d-stage {
-    position: absolute;
+    position: fixed;
     inset: 0;
     width: 100%;
-    height: 100%;
+    height: 100dvh;
 }
 
 .alb-dock-panel {
     position: fixed;
     top: 84px;
     right: 28px;
-    bottom: 28px;
-    width: 348px;
-    border-radius: 18px;
+    bottom: 24px;
+    width: min(356px, calc(100vw - 48px));
+    border-radius: 16px;
     border: 1px solid var(--border-hairline);
-    background: rgba(9, 16, 14, 0.72);
+    background: rgba(9, 16, 14, 0.78);
     backdrop-filter: blur(22px);
-    padding: 24px;
+    padding: 22px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
     z-index: 30;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    min-width: 0;
 }
 
 .alb-dock-title {
     font-family: var(--font-serif);
-    font-size: 1.85rem;
+    font-size: clamp(1.55rem, 2.4vw, 1.9rem);
     font-weight: 500;
-    line-height: 1.1;
+    line-height: 1.12;
     margin: 0;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
 }
 
 .alb-dock-note {
@@ -439,19 +470,22 @@ a {
     line-height: 1.45;
     color: var(--ink-secondary);
     margin: 6px 0 0 0;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
 }
 
 .alb-share-box {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 10px 8px 13px;
+    padding: 6px 8px 6px 12px;
     border-radius: 10px;
     border: 1px solid var(--border-hairline);
-    background: rgba(5, 9, 8, 0.65);
+    background: rgba(5, 9, 8, 0.7);
     font-family: var(--font-mono);
     font-size: 0.74rem;
     color: var(--ink-secondary);
+    min-width: 0;
 }
 
 .alb-share-box span {
@@ -465,21 +499,21 @@ a {
 .alb-divider {
     height: 1px;
     background: var(--border-hairline);
-    margin: 2px 0;
 }
 
 .alb-list-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--ink-muted);
+    color: var(--ink-secondary);
 }
 
 .alb-gift-list {
     flex: 1;
+    min-height: 80px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -491,23 +525,24 @@ a {
 
 .alb-gift-row {
     width: 100%;
+    min-width: 0;
     display: flex;
     align-items: center;
     justify-content: flex-start;
     gap: 12px;
     padding: 11px 13px;
-    border-radius: 12px;
+    border-radius: 10px;
     border: 1px solid var(--border-hairline);
-    background: rgba(245, 239, 230, 0.025);
+    background: rgba(245, 239, 230, 0.03);
     color: var(--ink-primary);
     text-align: left;
     cursor: pointer;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .alb-gift-row:hover {
     border-color: var(--border-strong);
-    background: rgba(230, 200, 124, 0.07);
+    background: rgba(230, 200, 124, 0.08);
 }
 
 .alb-gift-swatch {
@@ -515,7 +550,6 @@ a {
     height: 10px;
     border-radius: 50%;
     flex-shrink: 0;
-    box-shadow: 0 0 10px currentColor;
 }
 
 .alb-gift-info {
@@ -535,42 +569,47 @@ a {
 }
 
 .alb-gift-info small {
-    font-size: 0.73rem;
-    color: var(--ink-muted);
+    font-size: 0.74rem;
+    color: var(--ink-secondary);
     text-transform: capitalize;
 }
 
 .alb-seal-tag {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
-    padding: 3px 8px;
+    font-size: 0.7rem;
+    padding: 3px 9px;
     border-radius: 999px;
     border: 1px solid var(--border-hairline);
     color: var(--gold);
     background: var(--gold-soft);
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .alb-empty-note {
-    padding: 22px 16px;
-    border-radius: 12px;
+    padding: 20px 16px;
+    border-radius: 10px;
     border: 1px dashed var(--border-hairline);
     text-align: center;
-    font-size: 0.84rem;
+    font-size: 0.85rem;
     line-height: 1.55;
-    color: var(--ink-muted);
+    color: var(--ink-secondary);
 }
 
-/* Modals */
+/* ==========================================================================
+   MODALS & TOAST
+   ========================================================================== */
 .alb-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(4, 8, 7, 0.76);
-    backdrop-filter: blur(10px);
+    background: rgba(4, 8, 7, 0.78);
+    backdrop-filter: blur(8px);
     display: none;
     align-items: center;
     justify-content: center;
     z-index: 90;
-    padding: 20px;
+    padding: 16px;
+    overflow-y: auto;
 }
 
 .alb-modal-backdrop.open {
@@ -578,13 +617,13 @@ a {
 }
 
 .alb-modal {
-    width: 100%;
-    max-width: 440px;
-    border-radius: 18px;
+    width: min(100%, 440px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    border-radius: 16px;
     border: 1px solid var(--border-strong);
     background: var(--surface-elevated);
-    padding: 28px;
-    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+    padding: 24px;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -595,20 +634,22 @@ a {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    min-width: 0;
 }
 
 .alb-modal-head h2 {
     font-family: var(--font-serif);
-    font-size: 1.65rem;
+    font-size: 1.55rem;
     font-weight: 500;
     margin: 0;
+    overflow-wrap: anywhere;
 }
 
 .alb-wax-seal {
-    padding: 28px 20px;
-    border-radius: 14px;
+    padding: 26px 18px;
+    border-radius: 12px;
     border: 1px solid rgba(180, 55, 55, 0.35);
-    background: radial-gradient(circle at 50% 0%, rgba(180, 55, 55, 0.14), rgba(14, 24, 21, 0.4));
+    background: rgba(180, 55, 55, 0.08);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -617,21 +658,20 @@ a {
 }
 
 .alb-wax-medallion {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #D94848, #8B1D1D);
-    border: 2px solid rgba(230, 200, 124, 0.45);
+    background: #8B1D1D;
+    border: 1px solid rgba(230, 200, 124, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--gold);
-    box-shadow: 0 8px 24px rgba(139, 29, 29, 0.45);
 }
 
 .alb-letter-card {
-    padding: 22px;
-    border-radius: 14px;
+    padding: 20px;
+    border-radius: 12px;
     border: 1px solid var(--border-strong);
     background: rgba(245, 239, 230, 0.04);
     font-family: var(--font-serif);
@@ -639,20 +679,23 @@ a {
     line-height: 1.55;
     color: var(--ink-primary);
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 #albero-toast {
     position: fixed;
-    bottom: 28px;
+    bottom: calc(20px + env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%) translateY(16px);
-    padding: 10px 20px;
+    max-width: calc(100vw - 32px);
+    padding: 10px 18px;
     border-radius: 999px;
     background: var(--surface-elevated);
     border: 1px solid var(--border-strong);
     color: var(--gold);
     font-size: 0.82rem;
     font-weight: 500;
+    text-align: center;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease, transform 0.2s ease;
@@ -664,29 +707,144 @@ a {
     transform: translateX(-50%) translateY(0);
 }
 
+/* ==========================================================================
+   TABLET & PHONE VIEWPORTS (<= 1024px and <= 768px)
+   ========================================================================== */
 @media (max-width: 1024px) {
+    .alb-header {
+        position: sticky;
+        background: rgba(7, 13, 11, 0.92);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border-hairline);
+        padding: max(10px, env(safe-area-inset-top)) 16px 10px;
+    }
+
     .alb-landing {
         grid-template-columns: 1fr;
+        padding-top: 0;
     }
+
     .alb-landing-stage {
-        min-height: 460px;
+        min-height: 440px;
+        height: 52dvh;
     }
+
+    #albero-3d-stage {
+        min-height: 400px;
+    }
+
     .alb-atelier-pane {
         border-left: none;
         border-top: 1px solid var(--border-hairline);
-        padding: 32px 24px;
+        padding: 28px 20px 36px;
     }
-    .alb-dock-panel {
-        position: static;
-        width: auto;
-        margin: 16px;
+
+    .alb-form {
+        max-width: 100%;
     }
-    .alb-tree-viewport {
-        height: auto;
-        overflow: visible;
-    }
+
     .alb-tree-viewport #albero-3d-stage {
         position: relative;
-        height: 520px;
+        height: 52dvh;
+        min-height: 390px;
+    }
+
+    .alb-dock-panel {
+        position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        width: auto;
+        margin: 12px 16px calc(24px + env(safe-area-inset-bottom));
+    }
+
+    .alb-gift-list {
+        max-height: 360px;
+    }
+
+    .alb-stage-caption {
+        position: static;
+        padding: 0 16px 12px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .alb-brand-sub,
+    .alb-hide-mobile {
+        display: none !important;
+    }
+
+    .alb-header {
+        flex-wrap: wrap;
+        row-gap: 8px;
+    }
+
+    .alb-brand {
+        max-width: calc(100% - 100px);
+    }
+
+    .alb-nav-group {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .alb-countdown-pill {
+        font-size: 0.7rem;
+        padding: 6px 10px;
+        flex: 1 1 auto;
+        min-width: 0;
+        justify-content: center;
+    }
+
+    .alb-header .alb-btn.primary {
+        padding: 8px 12px;
+        font-size: 0.78rem;
+        gap: 6px;
+    }
+
+    .alb-btn,
+    .alb-gift-row {
+        min-height: 44px;
+    }
+
+    .alb-btn.icon-only {
+        width: 44px;
+        height: 44px;
+    }
+
+    /* Prevent iOS Safari zoom on input focus */
+    .alb-input,
+    .alb-select,
+    .alb-textarea {
+        font-size: 16px;
+        padding: 12px 14px;
+    }
+
+    .alb-gallery-section {
+        padding: 28px 16px calc(40px + env(safe-area-inset-bottom));
+    }
+
+    .alb-search-input {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .alb-row-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .alb-modal {
+        padding: 20px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }

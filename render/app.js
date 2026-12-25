@@ -135,10 +135,11 @@ function mountAlbero3D(container, config) {
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-    const isTreePage = !!document.querySelector('.alb-tree-viewport');
-    let zoomZ = isTreePage ? 9.4 : 9.0;
-    camera.position.set(isTreePage ? 0.9 : 0, 3.1, zoomZ);
-    camera.lookAt(isTreePage ? 0.9 : 0, 2.35, 0);
+    const isDesktopTreeDock = !!document.querySelector('.alb-tree-viewport') && window.innerWidth > 1024;
+    let zoomZ = isDesktopTreeDock ? 9.4 : (window.innerWidth <= 768 ? 8.6 : 9.0);
+    const camOffsetX = isDesktopTreeDock ? 0.9 : 0;
+    camera.position.set(camOffsetX, 3.1, zoomZ);
+    camera.lookAt(camOffsetX, 2.35, 0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setSize(width, height);
@@ -355,9 +356,13 @@ function mountAlbero3D(container, config) {
     }, { passive: false });
 
     const onResize = () => {
-        const w = container.clientWidth || 800;
-        const h = container.clientHeight || 620;
+        const w = container.clientWidth || window.innerWidth;
+        const h = container.clientHeight || 420;
+        const deskDock = !!document.querySelector('.alb-tree-viewport') && window.innerWidth > 1024;
+        const ox = deskDock ? 0.9 : 0;
         camera.aspect = w / h;
+        camera.position.x = ox;
+        camera.lookAt(ox, 2.35, 0);
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
     };
@@ -572,7 +577,7 @@ function startCountdown(el, unlockIso) {
     const targetMs = Date.parse(unlockIso || '2026-12-25T22:00:00+05:30');
     function tick() {
         if (isUnlockedNow(unlockIso)) {
-            el.innerHTML = `<span class="alb-dot-live" style="background:#6ee7b7;box-shadow:0 0 8px #6ee7b7;"></span>Unlocked · Click any 3D gift`;
+            el.textContent = 'Unlocked · Click any 3D gift';
             el.classList.add('unlocked');
             return;
         }
@@ -580,7 +585,7 @@ function startCountdown(el, unlockIso) {
         const hrs = String(Math.floor(diff / 3600000)).padStart(2, '0');
         const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
         const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-        el.innerHTML = `<span class="alb-dot-live"></span>Dec 25 · 22:00 &nbsp; ${hrs}:${mins}:${secs}`;
+        el.textContent = `Dec 25 · 10 PM · ${hrs}:${mins}:${secs}`;
     }
     tick();
     setInterval(tick, 1000);

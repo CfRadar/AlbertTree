@@ -64,17 +64,17 @@ void renderTreePage(np::RenderContext& np, const std::map<std::string, std::stri
            "<span class='alb-brand-mark'><svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8'><polygon points='12 2 5 11 9 11 4 18 20 18 15 11 19 11 12 2'/><line x1='12' y1='18' x2='12' y2='22'/></svg></span>"
            "<span class='alb-brand-name'>" + np::escapeHtml(t.title) + "</span></a>");
     np << "<div class='alb-nav-group'>";
-    np << "<span id='albero-countdown' class='alb-countdown-pill'><span class='alb-dot-live'></span>Dec 25 · 22:00</span>";
-    np << ("<span id='albero-gift-count' class='alb-seal-tag' style='padding:7px 13px; font-size:0.74rem;'>"
+    np << "<span id='albero-countdown' class='alb-countdown-pill'>Dec 25 · 10 PM</span>";
+    np << ("<span id='albero-gift-count' class='alb-seal-tag alb-hide-mobile' style='padding:7px 13px; font-size:0.74rem;'>"
            + std::to_string(t.giftCount) + (t.giftCount == 1 ? " Gift" : " Gifts") + "</span>");
     np << R"html(
             <button type="button" class="alb-btn icon-only active" title="Toggle Snow" aria-label="Toggle Snow" onclick="window.alberoToggleSnow(this)">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>
             </button>
-            <button type="button" class="alb-btn icon-only active" title="Toggle Rotation" aria-label="Toggle Rotation" onclick="window.alberoToggleSpin(this)">
+            <button type="button" class="alb-btn icon-only active alb-hide-mobile" title="Toggle Rotation" aria-label="Toggle Rotation" onclick="window.alberoToggleSpin(this)">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
             </button>
-            <button type="button" class="alb-btn" onclick="window.alberoCopyLink()">
+            <button type="button" class="alb-btn alb-hide-mobile" onclick="window.alberoCopyLink()">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                 <span>Share Link</span>
             </button>
@@ -98,7 +98,7 @@ void renderTreePage(np::RenderContext& np, const std::map<std::string, std::stri
 
     // Floating Frosted Glass Guestbook Panel
     np << "<aside class='alb-dock-panel'>";
-    np << ("<div><div class='alb-eyebrow' style='margin-bottom:6px;'>Curated Tree</div>"
+    np << ("<div>"
            "<h1 class='alb-dock-title'>" + np::escapeHtml(t.ownerName) + "'s Tree</h1>"
            + (t.welcomeMessage.empty()
               ? std::string("<p class='alb-dock-note'>Share this link with friends to place wrapped gifts beneath the tree.</p>")

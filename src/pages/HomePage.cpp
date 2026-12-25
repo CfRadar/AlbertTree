@@ -23,7 +23,7 @@ void renderHomePage(np::RenderContext& np) {
                 <span class="alb-brand-sub">Atelier 2026</span>
             </a>
             <div class="alb-nav-group">
-                <span id="albero-countdown" class="alb-countdown-pill"><span class="alb-dot-live"></span>Dec 25 · 22:00</span>
+                <span id="albero-countdown" class="alb-countdown-pill">Dec 25 · 10 PM</span>
                 <button type="button" class="alb-btn icon-only active" title="Toggle Snow" aria-label="Toggle Snow" onclick="window.alberoToggleSnow(this)">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>
                 </button>
@@ -44,10 +44,9 @@ void renderHomePage(np::RenderContext& np) {
             </section>
 
             <section class="alb-atelier-pane">
-                <div class="alb-eyebrow">Interactive 3D Holiday Tree</div>
-                <h1 class="alb-display-title">Albero <em>di Natale</em></h1>
+                <h1 class="alb-display-title">Albero di Natale</h1>
                 <p class="alb-lead">
-                    Plant your own 3D Christmas tree and share a private link with friends. Each note placed beneath the branches adds a wrapped gift and ornament &mdash; all sealed until tonight, <strong style="color:var(--gold); font-weight:500;">December 25 at 10:00 PM</strong>.
+                    Plant a 3D Christmas tree and share your link with friends. Every person who visits adds a wrapped gift box and ornament to your tree. All notes open tonight at <strong style="color:var(--gold); font-weight:500;">December 25, 10:00 PM</strong>.
                 </p>
 
                 <form class="alb-form" onsubmit="window.alberoCreateTree(event)">
@@ -98,18 +97,18 @@ void renderHomePage(np::RenderContext& np) {
     // Recent Trees Gallery (shows all trees with instant client-side search)
     if (!trees.empty()) {
         np << "<section class='alb-gallery-section'><div class='alb-gallery-inner'>";
-        np << ("<div class='alb-gallery-head' style='flex-wrap:wrap; gap:14px;'>"
-               "<div><h2>All Planted Trees</h2><span style='font-size:0.78rem; color:var(--ink-muted); letter-spacing:0.1em; text-transform:uppercase;'>" + std::to_string(trees.size()) + " Active</span></div>"
-               "<input id='alb-tree-search' class='alb-input' type='search' placeholder='Search by name or title...' style='max-width:280px;' oninput='window.alberoFilterTrees(this.value)' />"
+        np << ("<div class='alb-gallery-head'>"
+               "<div><h2>All Planted Trees</h2><span style='font-size:0.78rem; color:var(--ink-secondary); letter-spacing:0.08em; text-transform:uppercase;'>" + std::to_string(trees.size()) + " Active</span></div>"
+               "<input id='alb-tree-search' class='alb-input alb-search-input' type='search' placeholder='Search by name or title...' oninput='window.alberoFilterTrees(this.value)' />"
                "</div>");
         np << "<div id='alb-gallery-grid' class='alb-gallery-grid'>";
         for (const auto& t : trees) {
             std::string card = "<a class='alb-tree-card' data-search='" + np::escapeHtml(t.title + " " + t.ownerName) + "' href='/tree/" + np::escapeHtml(t.slug) + "'>"
-                + "<div style='display:flex; align-items:center; justify-content:space-between; gap:10px;'>"
+                + "<div class='alb-tree-card-top'>"
                 + "<span class='alb-tree-card-title'>" + np::escapeHtml(t.title) + "</span>"
                 + "<span class='alb-seal-tag'>" + std::to_string(t.giftCount) + (t.giftCount == 1 ? " gift" : " gifts") + "</span>"
                 + "</div>"
-                + "<div style='font-size:0.8rem; color:var(--ink-muted);'>Curated by " + np::escapeHtml(t.ownerName) + " &middot; " + np::escapeHtml(t.theme) + "</div>"
+                + "<div class='alb-tree-card-meta'>By " + np::escapeHtml(t.ownerName) + " &middot; " + np::escapeHtml(t.theme) + "</div>"
                 + "</a>";
             np << card;
         }
