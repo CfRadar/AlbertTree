@@ -421,6 +421,14 @@ window.alberoCopyLink = async function() {
     }
 };
 
+window.alberoFilterTrees = function(query) {
+    const q = String(query || '').trim().toLowerCase();
+    document.querySelectorAll('#alb-gallery-grid .alb-tree-card').forEach(card => {
+        const hay = (card.getAttribute('data-search') || card.textContent || '').toLowerCase();
+        card.style.display = (!q || hay.includes(q)) ? '' : 'none';
+    });
+};
+
 window.alberoToggleSpin = function(btn) {
     if (!activeTreeController) return;
     if (btn) btn.classList.toggle('active', activeTreeController.toggleSpin());

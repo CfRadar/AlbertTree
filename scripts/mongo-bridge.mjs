@@ -88,20 +88,21 @@ async function start() {
       }
 
       if (req.method === 'GET' && p === '/trees') {
-        const trees = await treesCol.find({}).sort({ createdAt: -1 }).limit(12).toArray();
-        const enriched = await Promise.all(trees.map(async (t) => {
-          const giftCount = await giftsCol.countDocuments({ treeSlug: t.slug });
-          return {
-            slug: t.slug,
-            ownerName: t.ownerName,
-            title: t.title,
-            theme: t.theme,
-            topper: t.topper,
-            welcomeMessage: t.welcomeMessage || '',
-            unlockIso: t.unlockIso || DEFAULT_UNLOCK_ISO,
-            giftCount,
-            createdAt: t.createdAt
-          };
+        const trees = await treesCol.find({}).sort({ createdAt: -1 }).toArray();
+        const giftCounts = await giftsCol.aggregate([
+          { $group: { _id: '$treeSlug', count: { $sum: 1 } } }
+        ]).toArray();
+        const countMap = new Map(giftCounts.map(g => [g._id, g.count]));
+        const enriched = trees.map((t) => ({
+          slug: t.slug,
+          ownerName: t.ownerName,
+          title: t.title,
+          theme: t.theme,
+          topper: t.topper,
+          welcomeMessage: t.welcomeMessage || '',
+          unlockIso: t.unlockIso || DEFAULT_UNLOCK_ISO,
+          giftCount: countMap.get(t.slug) || 0,
+          createdAt: t.createdAt
         }));
         return sendJson(res, 200, { ok: true, trees: enriched });
       }

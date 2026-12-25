@@ -95,13 +95,16 @@ void renderHomePage(np::RenderContext& np) {
         </main>
     )html";
 
-    // Recent Trees Gallery (only shown if trees exist)
+    // Recent Trees Gallery (shows all trees with instant client-side search)
     if (!trees.empty()) {
         np << "<section class='alb-gallery-section'><div class='alb-gallery-inner'>";
-        np << ("<div class='alb-gallery-head'><h2>Recently Planted Trees</h2><span style='font-size:0.78rem; color:var(--ink-muted); letter-spacing:0.1em; text-transform:uppercase;'>" + std::to_string(trees.size()) + " Active</span></div>");
-        np << "<div class='alb-gallery-grid'>";
+        np << ("<div class='alb-gallery-head' style='flex-wrap:wrap; gap:14px;'>"
+               "<div><h2>All Planted Trees</h2><span style='font-size:0.78rem; color:var(--ink-muted); letter-spacing:0.1em; text-transform:uppercase;'>" + std::to_string(trees.size()) + " Active</span></div>"
+               "<input id='alb-tree-search' class='alb-input' type='search' placeholder='Search by name or title...' style='max-width:280px;' oninput='window.alberoFilterTrees(this.value)' />"
+               "</div>");
+        np << "<div id='alb-gallery-grid' class='alb-gallery-grid'>";
         for (const auto& t : trees) {
-            std::string card = "<a class='alb-tree-card' href='/tree/" + np::escapeHtml(t.slug) + "'>"
+            std::string card = "<a class='alb-tree-card' data-search='" + np::escapeHtml(t.title + " " + t.ownerName) + "' href='/tree/" + np::escapeHtml(t.slug) + "'>"
                 + "<div style='display:flex; align-items:center; justify-content:space-between; gap:10px;'>"
                 + "<span class='alb-tree-card-title'>" + np::escapeHtml(t.title) + "</span>"
                 + "<span class='alb-seal-tag'>" + std::to_string(t.giftCount) + (t.giftCount == 1 ? " gift" : " gifts") + "</span>"
