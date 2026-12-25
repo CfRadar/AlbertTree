@@ -1,0 +1,14 @@
+build/
+.env
+.env.*
+node_modules/
+.git/
+*.db
+*.db-wal
+*.db-shm
+.agent/
+.agents/
+.claude/
+.cursor/
+.windsurf/
+.github/

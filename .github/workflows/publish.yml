@@ -1,0 +1,51 @@
+name: Publish create-novacpp to npm
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Upgrade npm for OIDC Trusted Publishing
+        run: npm install -g npm@latest
+
+      - name: Stage create-novacpp package
+        run: |
+          STAGE="/tmp/create-novacpp-pkg"
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE/NovaCPP"
+          cp cli/package.json "$STAGE/package.json"
+          cp cli/README.md "$STAGE/README.md"
+          cp cli/LICENSE "$STAGE/LICENSE"
+          cp -r cli/bin "$STAGE/bin"
+          rsync -a \
+            --exclude='.git' \
+            --exclude='cli' \
+            --exclude='build' \
+            --exclude='node_modules' \
+            --exclude='data' \
+            ./ "$STAGE/NovaCPP/"
+
+      - name: Verify staged tarball contents
+        working-directory: /tmp/create-novacpp-pkg
+        run: npm pack --dry-run
+
+      - name: Publish create-novacpp with npm provenance
+        working-directory: /tmp/create-novacpp-pkg
+        run: npm publish --provenance --access public

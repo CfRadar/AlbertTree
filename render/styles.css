@@ -1,0 +1,692 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ==========================================================================
+   ALBERO DI NATALE — Bespoke Editorial 3D Christmas Atelier
+   ========================================================================== */
+:root {
+    --bg-canvas: #070D0B;
+    --bg-atmosphere: radial-gradient(ellipse 75% 65% at 36% 48%, #13251E 0%, #09120F 56%, #050908 100%);
+    --surface-glass: rgba(245, 239, 230, 0.035);
+    --surface-elevated: #0E1815;
+    --border-hairline: rgba(230, 200, 124, 0.16);
+    --border-strong: rgba(230, 200, 124, 0.36);
+    --ink-primary: #F4EFE6;
+    --ink-secondary: #98A69E;
+    --ink-muted: #6A7870;
+    --gold: #E6C87C;
+    --gold-soft: rgba(230, 200, 124, 0.12);
+    --crimson: #B43737;
+    --pine-glow: rgba(28, 72, 54, 0.45);
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: var(--bg-atmosphere);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Top Minimal Editorial Bar */
+.alb-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 68px;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 40;
+    background: linear-gradient(180deg, rgba(7, 13, 11, 0.88) 0%, rgba(7, 13, 11, 0) 100%);
+    pointer-events: none;
+}
+
+.alb-header > * {
+    pointer-events: auto;
+}
+
+.alb-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.alb-brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    background: rgba(230, 200, 124, 0.06);
+}
+
+.alb-brand-name {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ink-primary);
+}
+
+.alb-brand-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-left: 6px;
+    padding-left: 10px;
+    border-left: 1px solid var(--border-hairline);
+}
+
+.alb-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.alb-countdown-pill {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.02em;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-hairline);
+    background: rgba(7, 13, 11, 0.65);
+    backdrop-filter: blur(12px);
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.alb-countdown-pill.unlocked {
+    border-color: rgba(110, 231, 183, 0.4);
+    color: #A7F3D0;
+}
+
+.alb-dot-live {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px var(--gold);
+}
+
+/* Refined Buttons */
+.alb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border-hairline);
+    background: rgba(7, 13, 11, 0.55);
+    backdrop-filter: blur(12px);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+}
+
+.alb-btn:hover {
+    border-color: var(--border-strong);
+    background: rgba(230, 200, 124, 0.09);
+    transform: translateY(-1px);
+}
+
+.alb-btn.icon-only {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+}
+
+.alb-btn.active {
+    border-color: var(--border-strong);
+    color: var(--gold);
+    background: var(--gold-soft);
+}
+
+.alb-btn.primary {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #09120F;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(230, 200, 124, 0.18);
+}
+
+.alb-btn.primary:hover {
+    background: #F0D692;
+    border-color: #F0D692;
+    color: #070D0B;
+}
+
+/* ==========================================================================
+   LANDING PAGE — Seamless Split 3D Atelier
+   ========================================================================== */
+.alb-landing {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: stretch;
+    padding-top: 68px;
+}
+
+.alb-landing-stage {
+    position: relative;
+    min-height: calc(100vh - 68px);
+    display: flex;
+    flex-direction: column;
+}
+
+#albero-3d-stage {
+    width: 100%;
+    height: 100%;
+    min-height: 580px;
+    flex: 1;
+}
+
+.alb-stage-caption {
+    position: absolute;
+    left: 32px;
+    bottom: 26px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    pointer-events: none;
+}
+
+.alb-stage-caption span::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-right: 8px;
+    vertical-align: middle;
+    opacity: 0.7;
+}
+
+.alb-atelier-pane {
+    padding: 40px 48px 48px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-left: 1px solid var(--border-hairline);
+    background: linear-gradient(180deg, rgba(14, 24, 21, 0.42) 0%, rgba(7, 13, 11, 0.75) 100%);
+    backdrop-filter: blur(20px);
+}
+
+.alb-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.alb-display-title {
+    font-family: var(--font-serif);
+    font-size: 3.1rem;
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    margin: 0 0 14px 0;
+    color: var(--ink-primary);
+}
+
+.alb-display-title em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 400;
+}
+
+.alb-lead {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+    margin: 0 0 28px 0;
+    max-width: 430px;
+}
+
+/* Editorial Form Controls */
+.alb-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 440px;
+}
+
+.alb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.alb-field label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.alb-input,
+.alb-select,
+.alb-textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-hairline);
+    background: rgba(5, 9, 8, 0.65);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.alb-input::placeholder,
+.alb-textarea::placeholder {
+    color: var(--ink-muted);
+}
+
+.alb-input:focus,
+.alb-select:focus,
+.alb-textarea:focus {
+    border-color: var(--gold);
+    background: rgba(10, 18, 15, 0.9);
+}
+
+.alb-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* Recent Trees Gallery */
+.alb-gallery-section {
+    border-top: 1px solid var(--border-hairline);
+    padding: 36px 40px 56px;
+    background: rgba(5, 9, 8, 0.7);
+}
+
+.alb-gallery-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.alb-gallery-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.alb-gallery-head h2 {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+.alb-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 16px;
+}
+
+.alb-tree-card {
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid var(--border-hairline);
+    background: var(--surface-glass);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.alb-tree-card:hover {
+    border-color: var(--border-strong);
+    background: rgba(230, 200, 124, 0.05);
+    transform: translateY(-2px);
+}
+
+.alb-tree-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   TREE DETAIL PAGE — Full-Bleed 100vh 3D Stage + Floating Glass Guestbook
+   ========================================================================== */
+.alb-tree-viewport {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.alb-tree-viewport #albero-3d-stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.alb-dock-panel {
+    position: fixed;
+    top: 84px;
+    right: 28px;
+    bottom: 28px;
+    width: 348px;
+    border-radius: 18px;
+    border: 1px solid var(--border-hairline);
+    background: rgba(9, 16, 14, 0.72);
+    backdrop-filter: blur(22px);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 30;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+.alb-dock-title {
+    font-family: var(--font-serif);
+    font-size: 1.85rem;
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.alb-dock-note {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.45;
+    color: var(--ink-secondary);
+    margin: 6px 0 0 0;
+}
+
+.alb-share-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px 8px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border-hairline);
+    background: rgba(5, 9, 8, 0.65);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-secondary);
+}
+
+.alb-share-box span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.alb-divider {
+    height: 1px;
+    background: var(--border-hairline);
+    margin: 2px 0;
+}
+
+.alb-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.alb-gift-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-hairline) transparent;
+}
+
+.alb-gift-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--border-hairline);
+    background: rgba(245, 239, 230, 0.025);
+    color: var(--ink-primary);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.alb-gift-row:hover {
+    border-color: var(--border-strong);
+    background: rgba(230, 200, 124, 0.07);
+}
+
+.alb-gift-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 10px currentColor;
+}
+
+.alb-gift-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.alb-gift-info strong {
+    font-size: 0.88rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.alb-gift-info small {
+    font-size: 0.73rem;
+    color: var(--ink-muted);
+    text-transform: capitalize;
+}
+
+.alb-seal-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border-hairline);
+    color: var(--gold);
+    background: var(--gold-soft);
+}
+
+.alb-empty-note {
+    padding: 22px 16px;
+    border-radius: 12px;
+    border: 1px dashed var(--border-hairline);
+    text-align: center;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+}
+
+/* Modals */
+.alb-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 8, 7, 0.76);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 90;
+    padding: 20px;
+}
+
+.alb-modal-backdrop.open {
+    display: flex;
+}
+
+.alb-modal {
+    width: 100%;
+    max-width: 440px;
+    border-radius: 18px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-elevated);
+    padding: 28px;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.alb-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.alb-modal-head h2 {
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+.alb-wax-seal {
+    padding: 28px 20px;
+    border-radius: 14px;
+    border: 1px solid rgba(180, 55, 55, 0.35);
+    background: radial-gradient(circle at 50% 0%, rgba(180, 55, 55, 0.14), rgba(14, 24, 21, 0.4));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
+
+.alb-wax-medallion {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #D94848, #8B1D1D);
+    border: 2px solid rgba(230, 200, 124, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    box-shadow: 0 8px 24px rgba(139, 29, 29, 0.45);
+}
+
+.alb-letter-card {
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid var(--border-strong);
+    background: rgba(245, 239, 230, 0.04);
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    line-height: 1.55;
+    color: var(--ink-primary);
+    white-space: pre-wrap;
+}
+
+#albero-toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--gold);
+    font-size: 0.82rem;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 100;
+}
+
+#albero-toast.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 1024px) {
+    .alb-landing {
+        grid-template-columns: 1fr;
+    }
+    .alb-landing-stage {
+        min-height: 460px;
+    }
+    .alb-atelier-pane {
+        border-left: none;
+        border-top: 1px solid var(--border-hairline);
+        padding: 32px 24px;
+    }
+    .alb-dock-panel {
+        position: static;
+        width: auto;
+        margin: 16px;
+    }
+    .alb-tree-viewport {
+        height: auto;
+        overflow: visible;
+    }
+    .alb-tree-viewport #albero-3d-stage {
+        position: relative;
+        height: 520px;
+    }
+}

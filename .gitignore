@@ -1,0 +1,20 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# Build outputs & dependencies
+build/
+node_modules/
+render/dist/
+
+# Local SQLite databases
+*.db
+*.db-wal
+*.db-shm
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
