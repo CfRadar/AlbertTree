@@ -42,7 +42,9 @@ public:
                            const std::string& topper,
                            const std::string& welcomeMessage,
                            TreeDoc& outTree,
-                           std::string& outError);
+                           std::string& outError,
+                           const std::string& clientIp = "",
+                           const std::string& userAgent = "");
     static TreeWithGifts getTree(const std::string& slug);
     static bool addGift(const std::string& slug,
                         const std::string& senderName,
@@ -50,5 +52,13 @@ public:
                         const std::string& color,
                         const std::string& ornament,
                         std::string& outRawJson,
-                        std::string& outError);
+                        std::string& outError,
+                        const std::string& clientIp = "",
+                        const std::string& userAgent = "");
+    static void logRequest(const std::string& ip,
+                           const std::string& method,
+                           const std::string& path,
+                           const std::string& action,
+                           const std::string& slug = "",
+                           const std::string& userAgent = "");
 };

@@ -3,6 +3,7 @@
 #include "novacpp/fetch.hpp"
 #include "novacpp/html.hpp"
 #include <cctype>
+#include <thread>
 
 namespace {
 
@@ -170,13 +171,17 @@ bool MongoService::createTree(const std::string& ownerName,
                               const std::string& topper,
                               const std::string& welcomeMessage,
                               TreeDoc& outTree,
-                              std::string& outError) {
+                              std::string& outError,
+                              const std::string& clientIp,
+                              const std::string& userAgent) {
     std::string body = std::string("{")
         + R"("ownerName":")" + np::escapeJsonString(ownerName) + R"(",)"
         + R"("title":")" + np::escapeJsonString(title) + R"(",)"
         + R"("theme":")" + np::escapeJsonString(theme) + R"(",)"
         + R"("topper":")" + np::escapeJsonString(topper) + R"(",)"
-        + R"("welcomeMessage":")" + np::escapeJsonString(welcomeMessage) + R"(")"
+        + R"("welcomeMessage":")" + np::escapeJsonString(welcomeMessage) + R"(",)"
+        + R"("clientIp":")" + np::escapeJsonString(clientIp) + R"(",)"
+        + R"("userAgent":")" + np::escapeJsonString(userAgent) + R"(")"
         + "}";
 
     auto res = np::post(bridgeUrl() + "/trees", body, {{"Content-Type", "application/json"}});
@@ -221,12 +226,16 @@ bool MongoService::addGift(const std::string& slug,
                            const std::string& color,
                            const std::string& ornament,
                            std::string& outRawJson,
-                           std::string& outError) {
+                           std::string& outError,
+                           const std::string& clientIp,
+                           const std::string& userAgent) {
     std::string body = std::string("{")
         + R"("senderName":")" + np::escapeJsonString(senderName) + R"(",)"
         + R"("message":")" + np::escapeJsonString(message) + R"(",)"
         + R"("color":")" + np::escapeJsonString(color) + R"(",)"
-        + R"("ornament":")" + np::escapeJsonString(ornament) + R"(")"
+        + R"("ornament":")" + np::escapeJsonString(ornament) + R"(",)"
+        + R"("clientIp":")" + np::escapeJsonString(clientIp) + R"(",)"
+        + R"("userAgent":")" + np::escapeJsonString(userAgent) + R"(")"
         + "}";
 
     auto res = np::post(bridgeUrl() + "/trees/" + slug + "/gifts", body, {{"Content-Type", "application/json"}});
@@ -237,4 +246,26 @@ bool MongoService::addGift(const std::string& slug,
         return false;
     }
     return true;
+}
+
+void MongoService::logRequest(const std::string& ip,
+                              const std::string& method,
+                              const std::string& path,
+                              const std::string& action,
+                              const std::string& slug,
+                              const std::string& userAgent) {
+    std::string url = bridgeUrl() + "/logs";
+    std::string body = std::string("{")
+        + R"("ip":")" + np::escapeJsonString(ip) + R"(",)"
+        + R"("method":")" + np::escapeJsonString(method) + R"(",)"
+        + R"("path":")" + np::escapeJsonString(path) + R"(",)"
+        + R"("action":")" + np::escapeJsonString(action) + R"(",)"
+        + R"("slug":")" + np::escapeJsonString(slug) + R"(",)"
+        + R"("userAgent":")" + np::escapeJsonString(userAgent) + R"(")"
+        + "}";
+    std::thread([url, body]() {
+        try {
+            np::post(url, body, {{"Content-Type", "application/json"}});
+        } catch (...) {}
+    }).detach();
 }
